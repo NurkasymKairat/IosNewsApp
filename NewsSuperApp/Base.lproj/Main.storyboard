@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="TabBarController">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!-- Tab Bar Controller -->
+        <scene sceneID="TabBarScene">
+            <objects>
+                <tabBarController storyboardIdentifier="MainTabBar" id="TabBarController" sceneMemberID="viewController">
+                    <tabBar key="tabBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="TabBar">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="49"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </tabBar>
+                    <connections>
+                        <segue destination="NewsNavController" kind="relationship" relationship="viewControllers" id="TabToNews"/>
+                        <segue destination="NotesNavController" kind="relationship" relationship="viewControllers" id="TabToNotes"/>
+                        <segue destination="SettingsNavController" kind="relationship" relationship="viewControllers" id="TabToSettings"/>
+                    </connections>
+                </tabBarController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="TabBarFirstResponder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-200" y="0"/>
+        </scene>
+        
+        <!-- News Navigation Controller -->
+        <scene sceneID="NewsNavScene">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="NewsNavController" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="News" image="newspaper" id="NewsTabItem"/>
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="NewsNavBar">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="NewsVC" kind="relationship" relationship="rootViewController" id="NewsNavToVC"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="NewsNavFirstResponder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="200" y="-300"/>
+        </scene>
+        
+        <!-- News View Controller -->
+        <scene sceneID="NewsVCScene">
+            <objects>
+                <viewController id="NewsVC" customClass="NewsViewController" customModule="NewsSuperApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="NewsView">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <searchBar contentMode="redraw" placeholder="Search news..." searchBarStyle="minimal" translatesAutoresizingMaskIntoConstraints="NO" id="NewsSearchBar">
+                                <rect key="frame" x="0.0" y="103" width="393" height="44"/>
+                                <textInputTraits key="textInputTraits"/>
+                            </searchBar>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="NewsTableView">
+                                <rect key="frame" x="0.0" y="147" width="393" height="671"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </tableView>
+                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="NewsActivityIndicator">
+                                <rect key="frame" x="176.66666666666666" y="450.33333333333331" width="40" height="40"/>
+                            </activityIndicatorView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="No news found." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="NewsEmptyLabel">
+                                <rect key="frame" x="96.666666666666671" y="418.33333333333331" width="199.66666666666666" height="104"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" systemColor="systemGrayColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="NewsSafeArea"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="NewsSearchBar" firstAttribute="top" secondItem="NewsSafeArea" secondAttribute="top" id="NewsSearchTop"/>
+                            <constraint firstItem="NewsSearchBar" firstAttribute="leading" secondItem="NewsSafeArea" secondAttribute="leading" id="NewsSearchLeading"/>
+                            <constraint firstItem="NewsSafeArea" firstAttribute="trailing" secondItem="NewsSearchBar" secondAttribute="trailing" id="NewsSearchTrailing"/>
+                            <constraint firstItem="NewsTableView" firstAttribute="top" secondItem="NewsSearchBar" secondAttribute="bottom" id="NewsTableTop"/>
+                            <constraint firstItem="NewsTableView" firstAttribute="leading" secondItem="NewsSafeArea" secondAttribute="leading" id="NewsTableLeading"/>
+                            <constraint firstItem="NewsSafeArea" firstAttribute="trailing" secondItem="NewsTableView" secondAttribute="trailing" id="NewsTableTrailing"/>
+                            <constraint firstItem="NewsSafeArea" firstAttribute="bottom" secondItem="NewsTableView" secondAttribute="bottom" id="NewsTableBottom"/>
+                            <constraint firstItem="NewsActivityIndicator" firstAttribute="centerX" secondItem="NewsView" secondAttribute="centerX" id="NewsActivityCenterX"/>
+                            <constraint firstItem="NewsActivityIndicator" firstAttribute="centerY" secondItem="NewsView" secondAttribute="centerY" id="NewsActivityCenterY"/>
+                            <constraint firstItem="NewsEmptyLabel" firstAttribute="centerX" secondItem="NewsView" secondAttribute="centerX" id="NewsEmptyCenterX"/>
+                            <constraint firstItem="NewsEmptyLabel" firstAttribute="centerY" secondItem="NewsView" secondAttribute="centerY" id="NewsEmptyCenterY"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="News" id="NewsNavItem"/>
+                    <connections>
+                        <outlet property="activityIndicator" destination="NewsActivityIndicator" id="NewsActivityConnection"/>
+                        <outlet property="emptyStateLabel" destination="NewsEmptyLabel" id="NewsEmptyConnection"/>
+                        <outlet property="searchBar" destination="NewsSearchBar" id="NewsSearchConnection"/>
+                        <outlet property="tableView" destination="NewsTableView" id="NewsTableConnection"/>
+                        <segue destination="ArticleDetailVC" kind="show" identifier="ShowArticleDetail" id="NewsToDetailSegue"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="NewsVCFirstResponder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="600" y="-300"/>
+        </scene>
+        
+        <!-- Article Detail View Controller -->
+        <scene sceneID="ArticleDetailScene">
+            <objects>
+                <viewController id="ArticleDetailVC" customClass="ArticleDetailViewController" customModule="NewsSuperApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="ArticleDetailView">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ArticleScrollView">
+                                <rect key="frame" x="0.0" y="103" width="393" height="715"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ArticleContentView">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="600"/>
+                                        <subviews>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="ArticleImageView">
+                                                <rect key="frame" x="16" y="16" width="361" height="200"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="200" id="ArticleImageHeight"/>
+                                                </constraints>
+                                            </imageView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Article Title" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ArticleTitleLabel">
+                                                <rect key="frame" x="16" y="232" width="361" height="29"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="By Author" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ArticleAuthorLabel">
+                                                <rect key="frame" x="16" y="273" width="361" height="17"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <color key="textColor" systemColor="systemGrayColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Dec 27, 2025" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ArticleDateLabel">
+                                                <rect key="frame" x="16" y="298" width="180" height="17"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <color key="textColor" systemColor="systemGrayColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Category" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ArticleCategoryLabel">
+                                                <rect key="frame" x="200" y="298" width="177" height="17"/>
+                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="12"/>
+                                                <color key="textColor" systemColor="systemBlueColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Article description goes here..." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ArticleDescriptionLabel">
+                                                <rect key="frame" x="16" y="331" width="361" height="200"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ArticleReadMoreButton">
+                                                <rect key="frame" x="16" y="547" width="361" height="50"/>
+                                                <color key="backgroundColor" systemColor="systemBlueColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="50" id="ReadMoreHeight"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
+                                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                <state key="normal" title="Read Full Article">
+                                                    <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                </state>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <integer key="value" value="12"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                                <connections>
+                                                    <action selector="readMoreTapped:" destination="ArticleDetailVC" eventType="touchUpInside" id="ReadMoreAction"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <constraints>
+                                            <constraint firstItem="ArticleImageView" firstAttribute="top" secondItem="ArticleContentView" secondAttribute="top" constant="16" id="ImageTop"/>
+                                            <constraint firstItem="ArticleImageView" firstAttribute="leading" secondItem="ArticleContentView" secondAttribute="leading" constant="16" id="ImageLeading"/>
+                                            <constraint firstItem="ArticleContentView" firstAttribute="trailing" secondItem="ArticleImageView" secondAttribute="trailing" constant="16" id="ImageTrailing"/>
+                                            <constraint firstItem="ArticleTitleLabel" firstAttribute="top" secondItem="ArticleImageView" secondAttribute="bottom" constant="16" id="TitleTop"/>
+                                            <constraint firstItem="ArticleTitleLabel" firstAttribute="leading" secondItem="ArticleContentView" secondAttribute="leading" constant="16" id="TitleLeading"/>
+                                            <constraint firstItem="ArticleContentView" firstAttribute="trailing" secondItem="ArticleTitleLabel" secondAttribute="trailing" constant="16" id="TitleTrailing"/>
+                                            <constraint firstItem="ArticleAuthorLabel" firstAttribute="top" secondItem="ArticleTitleLabel" secondAttribute="bottom" constant="12" id="AuthorTop"/>
+                                            <constraint firstItem="ArticleAuthorLabel" firstAttribute="leading" secondItem="ArticleContentView" secondAttribute="leading" constant="16" id="AuthorLeading"/>
+                                            <constraint firstItem="ArticleContentView" firstAttribute="trailing" secondItem="ArticleAuthorLabel" secondAttribute="trailing" constant="16" id="AuthorTrailing"/>
+                                            <constraint firstItem="ArticleDateLabel" firstAttribute="top" secondItem="ArticleAuthorLabel" secondAttribute="bottom" constant="8" id="DateTop"/>
+                                            <constraint firstItem="ArticleDateLabel" firstAttribute="leading" secondItem="ArticleContentView" secondAttribute="leading" constant="16" id="DateLeading"/>
+                                            <constraint firstItem="ArticleCategoryLabel" firstAttribute="centerY" secondItem="ArticleDateLabel" secondAttribute="centerY" id="CategoryCenterY"/>
+                                            <constraint firstItem="ArticleCategoryLabel" firstAttribute="leading" secondItem="ArticleDateLabel" secondAttribute="trailing" constant="8" id="CategoryLeading"/>
+                                            <constraint firstItem="ArticleContentView" firstAttribute="trailing" secondItem="ArticleCategoryLabel" secondAttribute="trailing" constant="16" id="CategoryTrailing"/>
+                                            <constraint firstItem="ArticleDescriptionLabel" firstAttribute="top" secondItem="ArticleDateLabel" secondAttribute="bottom" constant="16" id="DescTop"/>
+                                            <constraint firstItem="ArticleDescriptionLabel" firstAttribute="leading" secondItem="ArticleContentView" secondAttribute="leading" constant="16" id="DescLeading"/>
+                                            <constraint firstItem="ArticleContentView" firstAttribute="trailing" secondItem="ArticleDescriptionLabel" secondAttribute="trailing" constant="16" id="DescTrailing"/>
+                                            <constraint firstItem="ArticleReadMoreButton" firstAttribute="top" secondItem="ArticleDescriptionLabel" secondAttribute="bottom" constant="16" id="ButtonTop"/>
+                                            <constraint firstItem="ArticleReadMoreButton" firstAttribute="leading" secondItem="ArticleContentView" secondAttribute="leading" constant="16" id="ButtonLeading"/>
+                                            <constraint firstItem="ArticleContentView" firstAttribute="trailing" secondItem="ArticleReadMoreButton" secondAttribute="trailing" constant="16" id="ButtonTrailing"/>
+                                            <constraint firstItem="ArticleContentView" firstAttribute="bottom" secondItem="ArticleReadMoreButton" secondAttribute="bottom" constant="16" id="ContentBottom"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="ArticleContentView" firstAttribute="top" secondItem="ArticleScrollView" secondAttribute="top" id="ContentViewTop"/>
+                                    <constraint firstItem="ArticleContentView" firstAttribute="bottom" secondItem="ArticleScrollView" secondAttribute="bottom" id="ContentViewBottom"/>
+                                    <constraint firstItem="ArticleContentView" firstAttribute="leading" secondItem="ArticleScrollView" secondAttribute="leading" id="ContentViewLeading"/>
+                                    <constraint firstItem="ArticleContentView" firstAttribute="trailing" secondItem="ArticleScrollView" secondAttribute="trailing" id="ContentViewTrailing"/>
+                                    <constraint firstItem="ArticleContentView" firstAttribute="width" secondItem="ArticleScrollView" secondAttribute="width" id="ContentViewWidth"/>
+                                </constraints>
+                            </scrollView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="ArticleSafeArea"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="ArticleScrollView" firstAttribute="top" secondItem="ArticleSafeArea" secondAttribute="top" id="ScrollTop"/>
+                            <constraint firstItem="ArticleScrollView" firstAttribute="leading" secondItem="ArticleSafeArea" secondAttribute="leading" id="ScrollLeading"/>
+                            <constraint firstItem="ArticleSafeArea" firstAttribute="trailing" secondItem="ArticleScrollView" secondAttribute="trailing" id="ScrollTrailing"/>
+                            <constraint firstItem="ArticleSafeArea" firstAttribute="bottom" secondItem="ArticleScrollView" secondAttribute="bottom" id="ScrollBottom"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Article" id="ArticleNavItem"/>
+                    <connections>
+                        <outlet property="articleImageView" destination="ArticleImageView" id="ArticleImageConnection"/>
+                        <outlet property="authorLabel" destination="ArticleAuthorLabel" id="ArticleAuthorConnection"/>
+                        <outlet property="categoryLabel" destination="ArticleCategoryLabel" id="ArticleCategoryConnection"/>
+                        <outlet property="dateLabel" destination="ArticleDateLabel" id="ArticleDateConnection"/>
+                        <outlet property="descriptionLabel" destination="ArticleDescriptionLabel" id="ArticleDescConnection"/>
+                        <outlet property="imageHeightConstraint" destination="ArticleImageHeight" id="ArticleImageHeightConnection"/>
+                        <outlet property="readMoreButton" destination="ArticleReadMoreButton" id="ArticleButtonConnection"/>
+                        <outlet property="scrollView" destination="ArticleScrollView" id="ArticleScrollConnection"/>
+                        <outlet property="titleLabel" destination="ArticleTitleLabel" id="ArticleTitleConnection"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="ArticleDetailFirstResponder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1000" y="-300"/>
+        </scene>
+        
+        <!-- Notes Navigation Controller -->
+        <scene sceneID="NotesNavScene">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="NotesNavController" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Notes" image="note.text" id="NotesTabItem"/>
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="NotesNavBar">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="NotesVC" kind="relationship" relationship="rootViewController" id="NotesNavToVC"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="NotesNavFirstResponder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="200" y="300"/>
+        </scene>
+        
+        <!-- Notes View Controller -->
+        <scene sceneID="NotesVCScene">
+            <objects>
+                <viewController id="NotesVC" customClass="NotesViewController" customModule="NewsSuperApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="NotesView">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <searchBar contentMode="redraw" placeholder="Search notes..." searchBarStyle="minimal" translatesAutoresizingMaskIntoConstraints="NO" id="NotesSearchBar">
+                                <rect key="frame" x="0.0" y="103" width="393" height="44"/>
+                                <textInputTraits key="textInputTraits"/>
+                            </searchBar>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="NotesTableView">
+                                <rect key="frame" x="0.0" y="147" width="393" height="671"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </tableView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="No notes yet." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="NotesEmptyLabel">
+                                <rect key="frame" x="96.666666666666671" y="418.33333333333331" width="199.66666666666666" height="104"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" systemColor="systemGrayColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="NotesSafeArea"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="NotesSearchBar" firstAttribute="top" secondItem="NotesSafeArea" secondAttribute="top" id="NotesSearchTop"/>
+                            <constraint firstItem="NotesSearchBar" firstAttribute="leading" secondItem="NotesSafeArea" secondAttribute="leading" id="NotesSearchLeading"/>
+                            <constraint firstItem="NotesSafeArea" firstAttribute="trailing" secondItem="NotesSearchBar" secondAttribute="trailing" id="NotesSearchTrailing"/>
+                            <constraint firstItem="NotesTableView" firstAttribute="top" secondItem="NotesSearchBar" secondAttribute="bottom" id="NotesTableTop"/>
+                            <constraint firstItem="NotesTableView" firstAttribute="leading" secondItem="NotesSafeArea" secondAttribute="leading" id="NotesTableLeading"/>
+                            <constraint firstItem="NotesSafeArea" firstAttribute="trailing" secondItem="NotesTableView" secondAttribute="trailing" id="NotesTableTrailing"/>
+                            <constraint firstItem="NotesSafeArea" firstAttribute="bottom" secondItem="NotesTableView" secondAttribute="bottom" id="NotesTableBottom"/>
+                            <constraint firstItem="NotesEmptyLabel" firstAttribute="centerX" secondItem="NotesView" secondAttribute="centerX" id="NotesEmptyCenterX"/>
+                            <constraint firstItem="NotesEmptyLabel" firstAttribute="centerY" secondItem="NotesView" secondAttribute="centerY" id="NotesEmptyCenterY"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Notes" id="NotesNavItem"/>
+                    <connections>
+                        <outlet property="emptyStateLabel" destination="NotesEmptyLabel" id="NotesEmptyConnection"/>
+                        <outlet property="searchBar" destination="NotesSearchBar" id="NotesSearchConnection"/>
+                        <outlet property="tableView" destination="NotesTableView" id="NotesTableConnection"/>
+                        <segue destination="NoteDetailVC" kind="show" identifier="ShowNoteDetail" id="NotesToDetailSegue"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="NotesVCFirstResponder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="600" y="300"/>
+        </scene>
+        
+        <!-- Note Detail View Controller -->
+        <scene sceneID="NoteDetailScene">
+            <objects>
+                <viewController id="NoteDetailVC" customClass="NoteDetailViewController" customModule="NewsSuperApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="NoteDetailView">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Note title" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="NoteTitleTextField">
+                                <rect key="frame" x="16" y="119" width="361" height="34"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                                <textInputTraits key="textInputTraits"/>
+                            </textField>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Last updated: Dec 27, 2025" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="NoteDateLabel">
+                                <rect key="frame" x="16" y="161" width="200" height="15"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                <color key="textColor" systemColor="systemGrayColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0/5000" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="NoteCharCountLabel">
+                                <rect key="frame" x="327" y="161" width="50" height="15"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                <color key="textColor" systemColor="systemGrayColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" scrollEnabled="YES" translatesAutoresizingMaskIntoConstraints="NO" id="NoteContentTextView">
+                                <rect key="frame" x="16" y="184" width="361" height="634"/>
+                                <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                            </textView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="NoteDetailSafeArea"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="NoteTitleTextField" firstAttribute="top" secondItem="NoteDetailSafeArea" secondAttribute="top" constant="16" id="NoteTitleTop"/>
+                            <constraint firstItem="NoteTitleTextField" firstAttribute="leading" secondItem="NoteDetailSafeArea" secondAttribute="leading" constant="16" id="NoteTitleLeading"/>
+                            <constraint firstItem="NoteDetailSafeArea" firstAttribute="trailing" secondItem="NoteTitleTextField" secondAttribute="trailing" constant="16" id="NoteTitleTrailing"/>
+                            <constraint firstItem="NoteDateLabel" firstAttribute="top" secondItem="NoteTitleTextField" secondAttribute="bottom" constant="8" id="NoteDateTop"/>
+                            <constraint firstItem="NoteDateLabel" firstAttribute="leading" secondItem="NoteDetailSafeArea" secondAttribute="leading" constant="16" id="NoteDateLeading"/>
+                            <constraint firstItem="NoteCharCountLabel" firstAttribute="centerY" secondItem="NoteDateLabel" secondAttribute="centerY" id="NoteCharCountCenterY"/>
+                            <constraint firstItem="NoteDetailSafeArea" firstAttribute="trailing" secondItem="NoteCharCountLabel" secondAttribute="trailing" constant="16" id="NoteCharCountTrailing"/>
+                            <constraint firstItem="NoteContentTextView" firstAttribute="top" secondItem="NoteDateLabel" secondAttribute="bottom" constant="8" id="NoteContentTop"/>
+                            <constraint firstItem="NoteContentTextView" firstAttribute="leading" secondItem="NoteDetailSafeArea" secondAttribute="leading" constant="16" id="NoteContentLeading"/>
+                            <constraint firstItem="NoteDetailSafeArea" firstAttribute="trailing" secondItem="NoteContentTextView" secondAttribute="trailing" constant="16" id="NoteContentTrailing"/>
+                            <constraint firstItem="NoteDetailSafeArea" firstAttribute="bottom" secondItem="NoteContentTextView" secondAttribute="bottom" constant="16" id="NoteContentBottom"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Note" id="NoteDetailNavItem"/>
+                    <connections>
+                        <outlet property="characterCountLabel" destination="NoteCharCountLabel" id="CharCountConnection"/>
+                        <outlet property="contentTextView" destination="NoteContentTextView" id="ContentConnection"/>
+                        <outlet property="dateLabel" destination="NoteDateLabel" id="DateConnection"/>
+                        <outlet property="titleTextField" destination="NoteTitleTextField" id="TitleConnection"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="NoteDetailFirstResponder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1000" y="300"/>
+        </scene>
+        
+        <!-- Settings Navigation Controller -->
+        <scene sceneID="SettingsNavScene">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="SettingsNavController" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Settings" image="gearshape" id="SettingsTabItem"/>
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="SettingsNavBar">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="SettingsVC" kind="relationship" relationship="rootViewController" id="SettingsNavToVC"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="SettingsNavFirstResponder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="200" y="700"/>
+        </scene>
+        
+        <!-- Settings View Controller -->
+        <scene sceneID="SettingsVCScene">
+            <objects>
+                <tableViewController id="SettingsVC" customClass="SettingsViewController" customModule="NewsSuperApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="insetGrouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" id="SettingsTableView">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                    </tableView>
+                    <navigationItem key="navigationItem" title="Settings" id="SettingsNavItem"/>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="SettingsVCFirstResponder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="600" y="700"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="gearshape" catalog="system" width="128" height="121"/>
+        <image name="newspaper" catalog="system" width="128" height="99"/>
+        <image name="note.text" catalog="system" width="128" height="107"/>
+        <systemColor name="secondarySystemBackgroundColor">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemBlueColor">
+            <color red="0.0" green="0.47843137254901963" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemGrayColor">
+            <color red="0.55686274509803924" green="0.55686274509803924" blue="0.57647058823529407" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemGroupedBackgroundColor">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>
+
